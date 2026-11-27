@@ -52,7 +52,7 @@ pub(crate) fn shape_text<'a, B: Brush>(
     styles: &'a [ResolvedStyle<B>],
     inline_boxes: &[LayoutInlineBox],
     analysis: &Analysis,
-    char_style_indices: &[u16],
+    char_style_indices: &[u32],
     scx: &mut Shaper,
     text: &str,
     layout: &mut Layout<B>,
@@ -120,7 +120,7 @@ pub(crate) fn shape_text<'a, B: Brush>(
             }
 
             let item_style_index = char_style_indices[item_start_char];
-            let item_style = &styles[usize::from(item_style_index)];
+            let item_style = &styles[item_style_index as usize];
 
             // Items are at least one character long, therefore the item's own first character is
             // never a split point.
@@ -155,7 +155,7 @@ pub(crate) fn shape_text<'a, B: Brush>(
 
                 let style_index = char_style_indices[char_index];
                 if style_index != item_style_index {
-                    let style = &styles[usize::from(style_index)];
+                    let style = &styles[style_index as usize];
                     split = !nearly_eq(style.font_size, item_style.font_size)
                         || style.locale != item_style.locale
                         || style.font_variations != item_style.font_variations
@@ -290,7 +290,7 @@ pub(crate) fn shape_text<'a, B: Brush>(
         let shaped_run = &layout.data.shaped_text.runs()[shaped_run_idx];
         let run_text_byte_start = shaped_run.range.byte_range.start;
         let run_style_index = char_style_indices[shaped_run.range.char_range.start];
-        let run_style = &styles[usize::from(run_style_index)];
+        let run_style = &styles[run_style_index as usize];
 
         // Push out-of-flow boxes positioned before the start of this item.
         //
@@ -353,7 +353,7 @@ struct FontSelector<'a, 'b, B: Brush> {
     fonts_id: Option<usize>,
     rcx: &'a ResolveContext,
     styles: &'a [ResolvedStyle<B>],
-    style_index: u16,
+    style_index: u32,
     attrs: fontique::Attributes,
 
     /// The first font [`Self::query`] yields with a charmap, if any, cached.
@@ -411,8 +411,8 @@ impl<'a, 'b, B: Brush> parley_engine::FontSelector for FontSelector<'a, 'b, B> {
         self.first_font = None;
     }
 
-    fn font_style(&self, style_index: u16) -> Option<u32> {
-        self.font_styles.get(usize::from(style_index)).copied()
+    fn font_style(&self, style_index: u32) -> Option<u32> {
+        self.font_styles.get(style_index as usize).copied()
     }
 
     fn select_font(

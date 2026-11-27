@@ -116,7 +116,7 @@ impl<'a> Key<'a> {
         styles: &[ResolvedStyle<B>],
         inline_boxes: &[LayoutInlineBox],
         analysis: &'a Analysis,
-        char_style_indices: &[u16],
+        char_style_indices: &[u32],
         text: &'a str,
         scale: f32,
         hasher: &impl BuildHasher,
@@ -127,7 +127,7 @@ impl<'a> Key<'a> {
             .collect();
         let mut runs: Vec<(usize, RunStyle)> = Vec::new();
         for (i, &style_index) in char_style_indices.iter().enumerate() {
-            let style = &run_styles[usize::from(style_index)];
+            let style = &run_styles[style_index as usize];
             match runs.last_mut() {
                 Some((end, last)) if last == style => *end = i + 1,
                 _ => runs.push((i + 1, style.clone())),

@@ -334,7 +334,7 @@ impl ShapedText {
     /// otherwise identical. This is not for public consumption!
     #[doc(hidden)]
     #[inline(always)]
-    pub fn remap_styles(&mut self, remap: &[u16]) {
+    pub fn remap_styles(&mut self, remap: &[u32]) {
         for character in self.characters.iter_mut() {
             character.style_index = remap[character.style_index as usize];
         }
@@ -348,7 +348,7 @@ impl ShapedText {
     // colors, say): each character takes this one's style, and each shaped
     // cluster its first character's, as shaping gives them.
     #[doc(hidden)]
-    pub fn set_style_indices(&mut self, style_indices: &[u16]) {
+    pub fn set_style_indices(&mut self, style_indices: &[u32]) {
         for (character, &style_index) in self.characters.iter_mut().zip(style_indices) {
             character.style_index = style_index;
         }
@@ -419,7 +419,7 @@ impl ShapedText {
         is_item_start: bool,
         options: &ShapeOptions<'_>,
         char_info: &[CharInfo],
-        char_style_indices: &[u16],
+        char_style_indices: &[u32],
         font: &FontInstance,
         // machopo: the glyphs harfrust gave, from its buffer or kept for words.
         glyphs: impl DoubleEndedIterator<Item = HarfGlyph>,

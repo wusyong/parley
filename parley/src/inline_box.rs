@@ -43,7 +43,7 @@ pub(crate) struct LayoutInlineBox {
     pub(crate) inline_box: InlineBox,
     /// Style index of the span containing the box, against which the box's `vertical_align`
     /// is resolved. The box itself has no style of its own.
-    pub(crate) parent_style_index: u16,
+    pub(crate) parent_style_index: u32,
     /// Offset of the box's baseline above the baseline of the independent aligned subtree it
     /// belongs to (that of the parent style), resolved when the layout is built and when the box
     /// is edited (see [`crate::Layout::edit_inline_box`]). Always zero for out-of-flow boxes, and
@@ -57,7 +57,7 @@ pub(crate) struct LayoutInlineBox {
 }
 
 impl LayoutInlineBox {
-    pub(crate) fn new(inline_box: InlineBox, parent_style_index: u16) -> Self {
+    pub(crate) fn new(inline_box: InlineBox, parent_style_index: u32) -> Self {
         Self {
             inline_box,
             parent_style_index,

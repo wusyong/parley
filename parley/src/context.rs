@@ -45,7 +45,7 @@ pub struct LayoutContext<B: Brush = [u8; 4]> {
     pub(crate) tree_style_builder: TreeStyleBuilder<B>,
 
     /// Style index for each character, parallel to [`Analysis::char_info`].
-    pub(crate) char_style_indices: Vec<u16>,
+    pub(crate) char_style_indices: Vec<u32>,
     pub(crate) scx: Shaper,
     // machopo: shapings kept for layouts alike.
     pub(crate) shape_cache: super::shape::ShapeCache,

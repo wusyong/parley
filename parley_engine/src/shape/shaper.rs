@@ -198,7 +198,7 @@ impl Shaper {
         text: &str,
         analysis: &Analysis,
         // TODO: rename to something like `user_data` (s.t. we don't assume it's a style per se).
-        char_style_indices: &[u16],
+        char_style_indices: &[u32],
         items: impl IntoIterator<Item = Item<'options>>,
         mut select_font: impl FontSelector,
         produce_safe_to_concat_flags: bool,
@@ -295,7 +295,7 @@ fn shape_segment(
     options: &ShapeOptions<'_>,
     select_font: &mut impl FontSelector,
     char_info: &[CharInfo],
-    char_style_indices: &[u16],
+    char_style_indices: &[u32],
     shaped_text: &mut ShapedText,
 ) -> Result<(), ()> {
     select_font.begin_segment(segment, options);
@@ -617,7 +617,7 @@ struct WordRuns<'a, 't> {
     is_item_start: bool,
     options: &'t ShapeOptions<'t>,
     char_info: &'t [CharInfo],
-    char_style_indices: &'t [u16],
+    char_style_indices: &'t [u32],
     shaped_text: &'a mut ShapedText,
     glyphs: &'a mut Vec<HarfGlyph>,
     /// The run being put together: its font, its text and its font instance's coords.
@@ -861,7 +861,7 @@ fn shape_words(
     options: &ShapeOptions<'_>,
     select_font: &mut impl FontSelector,
     char_info: &[CharInfo],
-    char_style_indices: &[u16],
+    char_style_indices: &[u32],
     shaped_text: &mut ShapedText,
 ) -> Result<bool, ()> {
     let options_id = words.options_id(segment.script, options);
@@ -1167,7 +1167,7 @@ pub trait FontSelector {
     /// [`Shaper::clear_words`]: with ids, a word shaped before with the same ids, script and
     /// options takes the fonts it took then, without asking for them. `None` shapes the
     /// segment's words anew.
-    fn font_style(&self, style_index: u16) -> Option<u32> {
+    fn font_style(&self, style_index: u32) -> Option<u32> {
         let _ = style_index;
         None
     }

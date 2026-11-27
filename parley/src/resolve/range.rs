@@ -162,9 +162,9 @@ impl<B: Brush> RangedStyleBuilder<B> {
             let style_index = if style.style == style_table[0] {
                 0
             } else {
-                assert!(style_table.len() <= u16::MAX as usize, "too many styles");
+                let style_index = u32::try_from(style_table.len()).expect("too many styles");
                 style_table.push(style.style);
-                (style_table.len() - 1) as u16
+                style_index
             };
             style_runs.push(StyleRun {
                 style_index,
